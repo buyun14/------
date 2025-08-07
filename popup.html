@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 300px;
+            padding: 10px;
+            font-family: Arial, sans-serif;
+        }
+        
+        h3 {
+            margin-top: 0;
+            text-align: center;
+        }
+        
+        button {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        #stopBtn {
+            background-color: #f44336;
+        }
+        
+        #stopBtn:hover {
+            background-color: #d32f2f;
+        }
+        
+        #clearBtn, #clearAllSessionsBtn {
+            background-color: #ff9800;
+        }
+        
+        #clearBtn:hover, #clearAllSessionsBtn:hover {
+            background-color: #f57c00;
+        }
+        
+        #saveSessionBtn {
+            background-color: #2196F3;
+        }
+        
+        #saveSessionBtn:hover {
+            background-color: #0b7dda;
+        }
+        
+        #jsonExportBtn, #csvExportBtn {
+            background-color: #9c27b0;
+        }
+        
+        #jsonExportBtn:hover, #csvExportBtn:hover {
+            background-color: #7b1fa2;
+        }
+        
+        #dataDisplay {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 12px;
+            white-space: pre-wrap;
+        }
+        
+        .section {
+            margin-bottom: 10px;
+        }
+        
+        .section-title {
+            font-weight: bold;
+            margin: 10px 0 5px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h3>鼠标追踪器</h3>
+    
+    <div class="section">
+        <div class="section-title">实时追踪</div>
+        <button id="startBtn">开始追踪</button>
+        <button id="stopBtn">停止追踪</button>
+        <button id="showDataBtn">显示当前数据</button>
+        <button id="clearBtn">清空当前数据</button>
+    </div>
+    
+    <div class="section">
+        <div class="section-title">会话管理</div>
+        <button id="saveSessionBtn">保存当前会话</button>
+        <button id="showSessionsBtn">显示所有会话</button>
+        <button id="clearAllSessionsBtn">清空所有会话</button>
+    </div>
+    
+    <div class="section">
+        <div class="section-title">数据导出</div>
+        <button id="jsonExportBtn">导出为JSON</button>
+        <button id="csvExportBtn">导出为CSV</button>
+    </div>
+    
+    <div id="dataDisplay">
+        点击按钮查看或管理数据
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

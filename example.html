@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鼠标路径追踪示例</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        button {
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background-color: #0056b3;
+        }
+        
+        .sensitive-data {
+            border: 2px solid #dc3545;
+            background-color: #f8d7da;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+        
+        .controls button {
+            flex: 1;
+            margin: 0 5px;
+        }
+        
+        #dataDisplay {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        
+        .export-section {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .export-buttons button {
+            flex: 1;
+        }
+        
+        #jsonExport {
+            background-color: #28a745;
+        }
+        
+        #jsonExport:hover {
+            background-color: #218838;
+        }
+        
+        #csvExport {
+            background-color: #ffc107;
+            color: #212529;
+        }
+        
+        #csvExport:hover {
+            background-color: #e0a800;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>鼠标路径追踪示例</h1>
+        
+        <div class="controls">
+            <button id="startTracking">开始追踪</button>
+            <button id="stopTracking">停止追踪</button>
+            <button id="showData">显示数据</button>
+            <button id="clearData">清空数据</button>
+        </div>
+        
+        <div class="sensitive-data">
+            <h3>敏感数据区域</h3>
+            <p>这个区域的交互不会被追踪（根据配置）</p>
+            <div class="form-group">
+                <label for="email">邮箱地址:</label>
+                <input type="email" id="email" placeholder="请输入邮箱">
+            </div>
+            <div class="form-group">
+                <label for="password">密码:</label>
+                <input type="password" id="password" placeholder="请输入密码">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="username">用户名:</label>
+            <input type="text" id="username" placeholder="请输入用户名">
+        </div>
+        
+        <div class="form-group">
+            <label for="message">消息:</label>
+            <textarea id="message" rows="4" placeholder="请输入您的消息"></textarea>
+        </div>
+        
+        <button id="submitBtn">提交</button>
+        
+        <div class="export-section">
+            <h3>数据导出</h3>
+            <p>将收集到的鼠标追踪数据导出为不同格式</p>
+            <div class="export-buttons">
+                <button id="jsonExport">导出为JSON</button>
+                <button id="csvExport">导出为CSV</button>
+            </div>
+        </div>
+        
+        <div id="dataDisplay">
+            鼠标追踪数据将显示在这里...
+        </div>
+    </div>
+
+    <!-- 引入鼠标追踪模块 -->
+    <script src="mouseTracker.js"></script>
+    
+    <script>
+        // 初始化鼠标追踪器
+        const tracker = new MouseTracker({
+            samplingInterval: 100,
+            maxQueueSize: 1000,
+            excludeSelectors: ['[type="password"]', '[type="email"]', '.sensitive-data'],
+            storageKey: 'mouseTrackerData_example',
+            onEvent: function(event) {
+                console.log('Mouse event:', event);
+            },
+            onDataSend: function(data) {
+                console.log('Sending data:', data);
+                // 在实际应用中，这里会发送数据到服务器
+            }
+        });
+        
+        // 绑定控制按钮事件
+        document.getElementById('startTracking').addEventListener('click', function() {
+            tracker.init();
+            document.getElementById('dataDisplay').textContent = '开始追踪鼠标事件...';
+        });
+        
+        document.getElementById('stopTracking').addEventListener('click', function() {
+            tracker.stop();
+            document.getElementById('dataDisplay').textContent = '已停止追踪';
+        });
+        
+        document.getElementById('showData').addEventListener('click', function() {
+            const data = tracker.getData();
+            document.getElementById('dataDisplay').textContent = JSON.stringify(data, null, 2);
+        });
+        
+        document.getElementById('clearData').addEventListener('click', function() {
+            tracker.clearData();
+            document.getElementById('dataDisplay').textContent = '数据已清空';
+        });
+        
+        // 导出功能
+        document.getElementById('jsonExport').addEventListener('click', function() {
+            const data = tracker.getData();
+            downloadObjectAsJson(data, 'mouse-tracking-data.json');
+        });
+        
+        document.getElementById('csvExport').addEventListener('click', function() {
+            const data = tracker.getData();
+            downloadEventsAsCsv(data.events, 'mouse-tracking-events.csv');
+        });
+        
+        // 下载JSON文件
+        function downloadObjectAsJson(obj, filename) {
+            const jsonStr = JSON.stringify(obj, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename || 'data.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        // 下载CSV文件
+        function downloadEventsAsCsv(events, filename) {
+            if (!events || events.length === 0) {
+                alert('没有事件数据可以导出');
+                return;
+            }
+            
+            // CSV表头
+            const headers = ['type', 'x', 'y', 'clientTime', 'elapsed', 'target'];
+            
+            // 创建CSV内容
+            let csvContent = headers.join(',') + '\n';
+            
+            // 添加事件数据
+            events.forEach(event => {
+                const row = headers.map(header => {
+                    let value = event[header];
+                    if (typeof value === 'object') {
+                        value = JSON.stringify(value);
+                    }
+                    // 转义CSV中的特殊字符
+                    if (typeof value === 'string' && (value.includes(',') || value.includes('"') || value.includes('\n'))) {
+                        value = '"' + value.replace(/"/g, '""') + '"';
+                    }
+                    return value;
+                });
+                csvContent += row.join(',') + '\n';
+            });
+            
+            // 创建并下载文件
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename || 'data.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        // 页面卸载时发送数据
+        window.addEventListener('beforeunload', function() {
+            tracker.sendData();
+        });
+    </script>
+</body>
+</html>
