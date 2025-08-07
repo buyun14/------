@@ -247,13 +247,3 @@ python visualize_mouse_data.py sample_mouse_data.json --stats --timeline
 3. 使用高效的事件监听机制
 4. 在页面卸载时使用 `sendBeacon` 发送数据
 
-## 浏览器兼容性
-
-- Chrome 45+
-- Firefox 30+
-- Safari 11+
-- Edge 17+
-
-## 许可证
-
-MIT
