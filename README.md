@@ -11,6 +11,7 @@
 - 支持浏览器插件和嵌入式使用
 - 数据导出和分析功能
 - 多种数据存储方式
+- Python可视化分析工具
 
 ## 快速开始
 
@@ -134,6 +135,62 @@ const events = tracker.getData().events;
 - **数据共享**：可以将数据导出并分享给团队成员或研究人员
 - **备份**：导出数据作为备份，防止浏览器数据丢失
 - **可视化**：导出的数据可以用于生成热图、路径图等可视化图表
+
+## Python可视化分析工具
+
+项目包含一个Python可视化工具，可以用来分析和可视化导出的鼠标追踪数据。
+
+### 安装依赖
+
+```bash
+pip install matplotlib numpy
+```
+
+### 生成示例数据
+
+```bash
+python generate_sample_data.py
+```
+
+这将生成一个名为 `sample_mouse_data.json` 的示例数据文件。
+
+### 运行可视化程序
+
+```bash
+# 显示鼠标路径
+python visualize_mouse_data.py sample_mouse_data.json
+
+# 显示统计数据
+python visualize_mouse_data.py sample_mouse_data.json --stats
+
+# 显示事件时间线
+python visualize_mouse_data.py sample_mouse_data.json --timeline
+
+# 动画展示鼠标路径
+python visualize_mouse_data.py sample_mouse_data.json --animate
+
+# 组合多个选项
+python visualize_mouse_data.py sample_mouse_data.json --stats --timeline
+```
+
+### 可视化功能
+
+1. **鼠标路径可视化**：
+   - 绘制鼠标移动轨迹
+   - 区分显示左键和右键点击事件
+   - 匹配屏幕坐标系
+
+2. **事件时间线**：
+   - 显示所有事件的时间分布
+   - 区分不同类型的事件（移动、点击、滚动）
+
+3. **动画展示**：
+   - 动态回放鼠标移动过程
+   - 实时显示当前位置
+
+4. **统计数据**：
+   - 显示各类事件的数量统计
+   - 展示追踪时长等元数据
 
 ## 数据格式
 
